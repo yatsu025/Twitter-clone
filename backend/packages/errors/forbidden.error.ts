@@ -1,18 +1,12 @@
+import { errorCodes } from "./error-codes"; 
+
 export class UnauthorisedError extends Error {
-    statusCode : number = 401;
-    payload : {
-        code ?: string,
-        message ?: string,
-    }  = {
-        code : "FORBIDDEN_ACCESS" as string,
-        message : "" as string,
-    };
+    public readonly statusCode : number = 401;
+    public readonly code = errorCodes.UNAUTHORISED_ERROR as string;
 
     constructor( 
-        message ?: string ){
-            super();
-            this.payload = {
-                message : !!message ? message : "Unauthorised access detected !!!",
-            }
-        };
+        message : string = "ACCESS_DENIED" as string
+    ){
+            super(message);
+    };
 }

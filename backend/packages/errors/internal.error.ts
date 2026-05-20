@@ -1,19 +1,12 @@
-export class InternalError extends Error {
+import { errorCodes } from "./error-codes";
 
-    statusCode : number;
-    payload : {
-        code : string,
-        message : string 
-    };
+export class InternalError extends Error {
+    public readonly statusCode : number = 500;
+    public readonly code : string = errorCodes.INTERNAL_SERVER_ERROR as string;
+
     constructor(
-        code : number,
-        payload : {
-            code : string,
-            message : string
-        }
+        message ?: string
     ){
-        super();
-        this.statusCode = code as number;
-        this.payload = payload as Object as {code : string , message : string};
-    };
+        super(!!message ? message : "Internal Server error !!")
+    }
 }
