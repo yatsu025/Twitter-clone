@@ -1,30 +1,18 @@
-export class UnauthorisedError extends Error {
-    statusCode : number = 403;
-    payload : {
-        code ?: string,
-        message ?: string,
-        requestIp : string,
-        device : string,
-        deviceFootPrint ?: object
-    }  = {
-        code : "UNAUTHORISED_ACCESS" as string,
-        message : "" as string,
-        requestIp : "" as string,
-        device : "" as string,
-        deviceFootPrint : {} as Object
-    };
+import { BaseError } from "./base.error.ts"
+import { errorCode } from "./error-codes.ts"
 
+export class RateLimitError extends BaseError {
     constructor( 
-        requestIp : string,
-        device : string,
-        deviceFootPrint ?: object,
-        message ?: string ){
-            super();
-            this.payload = {
-                message : !!message ? message : "Unauthorised access detected !!!",
-                device,
-                deviceFootPrint,
-                requestIp
-            }
+        message ?: string,
+        retryAfter ?: number ){
+            super(
+                429,
+                false,
+                {
+                    code : errorCode.RATE_LIMIT_EXCEEDED as string,
+                    message : !!message ? message : "Rate limit exceeded !!!",
+                    ...(retryAfter !== undefined ? { retryAfter : retryAfter as number } : {}),
+                }
+            );
         };
 }

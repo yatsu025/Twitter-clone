@@ -1,19 +1,18 @@
-export class InternalError extends Error {
+import { BaseError } from "./base.error.ts"
+import { errorCode } from "./error-codes.ts"
 
-    statusCode : number;
-    payload : {
-        code : string,
-        message : string 
-    };
+export class InternalError extends BaseError {
     constructor(
-        code : number,
-        payload : {
-            code : string,
-            message : string
-        }
+        message ?: string,
+        code ?: string
     ){
-        super();
-        this.statusCode = code as number;
-        this.payload = payload as Object as {code : string , message : string};
+        super(
+            500,
+            true,
+            {
+                code : !!code ? code : errorCode.INTERNAL_ERROR as string,
+                message : !!message ? message : "Internal server error !!!",
+            }
+        );
     };
 }

@@ -1,30 +1,22 @@
-export class UnauthorisedError extends Error {
-    statusCode : number = 403;
-    payload : {
-        code ?: string,
-        message ?: string,
-        requestIp : string,
-        device : string,
-        deviceFootPrint ?: object
-    }  = {
-        code : "UNAUTHORISED_ACCESS" as string,
-        message : "" as string,
-        requestIp : "" as string,
-        device : "" as string,
-        deviceFootPrint : {} as Object
-    };
+import { BaseError } from "./base.error.ts"
+import { errorCode } from "./error-codes.ts"
 
+export class UnauthorisedError extends BaseError {
     constructor( 
         requestIp : string,
         device : string,
         deviceFootPrint ?: object,
         message ?: string ){
-            super();
-            this.payload = {
-                message : !!message ? message : "Unauthorised access detected !!!",
-                device,
-                deviceFootPrint,
-                requestIp
-            }
+            super(
+                401,
+                false,
+                {
+                    code : errorCode.UNAUTHORISED_ACCESS as string,
+                    message : !!message ? message : "Unauthorised access detected !!!",
+                    requestIp : requestIp as string,
+                    device : device as string,
+                    deviceFootPrint : deviceFootPrint as Object,
+                }
+            );
         };
 }

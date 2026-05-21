@@ -1,18 +1,16 @@
-export class UnauthorisedError extends Error {
-    statusCode : number = 401;
-    payload : {
-        code ?: string,
-        message ?: string,
-    }  = {
-        code : "FORBIDDEN_ACCESS" as string,
-        message : "" as string,
-    };
+import { BaseError } from "./base.error.ts"
+import { errorCode } from "./error-codes.ts"
 
+export class ForbiddenError extends BaseError {
     constructor( 
         message ?: string ){
-            super();
-            this.payload = {
-                message : !!message ? message : "Unauthorised access detected !!!",
-            }
+            super(
+                403,
+                false,
+                {
+                    code : errorCode.FORBIDDEN_ACCESS as string,
+                    message : !!message ? message : "Forbidden access detected !!!",
+                }
+            );
         };
 }

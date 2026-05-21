@@ -4,18 +4,26 @@ export class BaseError extends Error {
     payload : {
         code : string
         message : string
+        [key: string]: unknown
     }
 
     constructor(
-        code : number , 
-        severity : boolean , 
+        statusCode : number , 
+        isCritical : boolean , 
         payload : {  
             code : string , 
             message : string
+            [key: string]: unknown
         }){
-        super();
-        this.statusCode = code as number
-        this.isCritical = severity as boolean
-        this.payload = payload as Object as {code : string , message : string}
+        super(payload.message);
+        this.statusCode = statusCode as number
+        this.isCritical = isCritical as boolean
+        this.payload = payload as Object as {
+            code : string , 
+            message : string
+            [key: string]: unknown
+        }
+        this.name = this.constructor.name;
+        Error.captureStackTrace?.(this, this.constructor);
     }
 }
