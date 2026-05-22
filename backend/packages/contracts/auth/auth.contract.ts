@@ -1,15 +1,16 @@
-import z from "zod";
+/** HTTP auth request/response shapes (not Kafka events). */
+import { z } from 'zod';
 
-export const loginEventRequestSchema = z.object({
-    email : z.string().nonempty(),
-    password : z.string().nonempty()
+export const loginRequestSchema = z.object({
+    email : z.string().min(1),
+    password : z.string().min(1),
 });
 
-export const loginEventResponseSchema = z.object({
+export const loginResponseSchema = z.object({
     accessToken : z.string(),
     refreshToken : z.string(),
-    expiresIn : z.number()
+    expiresIn : z.number(),
 });
 
-export type LoginRequest = z.infer<typeof loginEventRequestSchema>;
-export type LoginResponse = z.infer<typeof loginEventResponseSchema>;
+export type LoginRequest = z.infer<typeof loginRequestSchema>;
+export type LoginResponse = z.infer<typeof loginResponseSchema>;

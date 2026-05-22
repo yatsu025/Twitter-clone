@@ -1,10 +1,18 @@
+/** Notification domain events. Topic: KafkaTopics.NOTIFICATION_SEND → notification.created */
 import { z } from 'zod';
+import { KafkaTopics } from '../../commom/constants/kafka-topics.constants.ts';
+import { createDomainEventSchema } from '../core/base-event.schema.ts';
 
-export const CreateNotificationSchema = z.object({
-  recipientId: z.string().uuid(),
-  senderId: z.string().uuid(),
-  type: z.enum(['LIKE', 'REPLY', 'FOLLOW' , 'UNFOLLOW' , 'DISLIKE' , 'COMMENT']),
-  referenceId: z.uuidv6()
+const notificationCreatedDataSchema = z.object({
+    recipientId : z.uuid(),
+    senderId : z.uuid(),
+    type : z.enum(['LIKE', 'REPLY', 'FOLLOW', 'UNFOLLOW', 'DISLIKE', 'COMMENT']),
+    referenceId : z.uuid(),
 });
 
-export type CreateNotification = z.infer<typeof CreateNotificationSchema>;
+export const notificationCreatedEventSchema = createDomainEventSchema({
+    eventType : KafkaTopics.NOTIFICATION_SEND,
+    data : notificationCreatedDataSchema,
+});
+
+export type NotificationCreatedEvent = z.infer<typeof notificationCreatedEventSchema>;
